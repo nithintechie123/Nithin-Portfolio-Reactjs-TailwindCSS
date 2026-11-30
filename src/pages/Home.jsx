@@ -34,7 +34,7 @@ const Home = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden relative selection:bg-primary/30 selection:text-primary">
+    <div className="min-h-screen bg-background text-foreground overflow-x-clip relative selection:bg-primary/30 selection:text-primary">
       {/* Subtle Mouse Follower Spotlight */}
       <SpotlightEffect />
 
@@ -73,17 +73,17 @@ const Home = () => {
         {/* Blog Teaser Section */}
         <section
           id="blog"
-          className="w-full py-24 px-4 text-left bg-secondary/15 border-y border-border/10"
+          className="w-full py-16 px-4 text-left"
         >
-          <div className="container mx-auto max-w-5xl rounded-3xl border border-border/70 bg-card/80 p-8 sm:p-10 shadow-xl relative overflow-hidden">
+          <div className="container mx-auto max-w-6xl bento-card p-8 sm:p-10 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-72 h-72 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-3 max-w-2xl">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-mono font-bold uppercase tracking-wider">
-                  <BookOpen size={13} /> Engineering Insights & Blog
+                <div className="section-eyebrow">
+                  <BookOpen size={12} /> Engineering Insights &amp; Blog
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
-                  Read, Share & Discuss Software Engineering
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+                  Read, Share &amp; Discuss Software Engineering
                 </h2>
                 <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
                   Browse technical articles, architecture teardowns, and development journals. You can also publish new articles directly.

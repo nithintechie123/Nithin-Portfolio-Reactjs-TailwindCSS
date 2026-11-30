@@ -97,9 +97,7 @@ const Navbar = ({ onOpenCommandPalette }) => {
               title="Search & Quick Actions (Ctrl + K)"
             >
               <Search size={15} />
-              <kbd className="hidden xl:inline text-[9px] font-mono px-1 py-0.2 rounded bg-card border border-border">
-                ⌘K
-              </kbd>
+
             </button>
           )}
 

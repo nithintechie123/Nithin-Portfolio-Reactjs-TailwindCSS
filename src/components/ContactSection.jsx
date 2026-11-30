@@ -10,7 +10,6 @@ import {
   Loader2,
   Copy,
   Check,
-  ExternalLink,
 } from "lucide-react";
 import React, { useState } from "react";
 import cn from "../lib/utils";
@@ -116,130 +115,144 @@ const ContactSection = () => {
   return (
     <section
       id="contact"
-      className="py-24 px-4 relative bg-card/25 border-t border-border/10"
+      className="py-20 sm:py-24 px-4 relative"
     >
-      <div className="container mx-auto max-w-5xl relative z-10">
-        <h2 className="text-2xl md:text-3xl font-display uppercase tracking-widest mb-4 text-center">
-          Get In <span className="text-primary">Touch</span>
-        </h2>
-        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Have an opportunity, project in mind, or want to discuss full-stack engineering? Feel free to drop a message or connect directly.
-        </p>
+      <div className="container mx-auto max-w-6xl relative z-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 text-left">
+          <div>
+            <div className="section-eyebrow mb-3">
+              <Mail size={12} /> Contact
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+              Get In <span className="text-primary">Touch</span>
+            </h2>
+          </div>
+          <p className="text-sm text-muted-foreground max-w-md">
+            Have an opportunity, project in mind, or want to discuss full-stack engineering? Drop a message or connect directly.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          {/* Contact Details Left Side */}
-          <div className="space-y-8 text-left">
-            <h3 className="text-2xl font-bold">Contact Information</h3>
-            <p className="text-muted-foreground text-sm">
-              I am based in Hyderabad, India and available for on-site, hybrid, and remote opportunities.
-            </p>
-
-            <div className="space-y-4">
-              {/* Email Card with Copy Button */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-card/60 backdrop-blur-md border border-border/70 flex items-center justify-between gap-3 group hover:border-primary/40 transition-all">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-primary/10 text-primary shrink-0">
-                    <Mail size={18} />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h4 className="text-[10px] font-mono font-semibold text-muted-foreground uppercase">Email</h4>
-                    <a
-                      href="mailto:gorintalanithin@gmail.com"
-                      className="text-xs sm:text-sm font-semibold text-foreground hover:text-primary transition-colors break-all block"
-                    >
-                      gorintalanithin@gmail.com
-                    </a>
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => handleCopy("gorintalanithin@gmail.com", "email")}
-                  className="p-2 rounded-xl bg-secondary hover:bg-primary hover:text-primary-foreground transition-all text-muted-foreground cursor-pointer shrink-0"
-                  title="Copy email to clipboard"
-                >
-                  {copiedItem === "email" ? <Check size={16} className="text-emerald-500" /> : <Copy size={16} />}
-                </button>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Contact Details Left Bento Column */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-4 text-left">
+            <div className="bento-card p-6 space-y-4">
+              <div>
+                <h3 className="text-xl font-bold text-foreground">Contact Information</h3>
+                <p className="text-muted-foreground text-xs sm:text-sm mt-1">
+                  Based in Hyderabad, India and open to on-site, hybrid, and remote opportunities.
+                </p>
               </div>
 
-              {/* Phone Card with Copy Button */}
-              <div className="p-4 rounded-2xl bg-card/60 backdrop-blur-md border border-border/70 flex items-center justify-between gap-3 group hover:border-primary/40 transition-all">
-                <div className="flex items-center gap-3.5">
-                  <div className="p-2.5 rounded-xl bg-primary/10 text-primary">
-                    <Phone size={20} />
+              <div className="space-y-3">
+                {/* Email Tile */}
+                <div className="p-3.5 rounded-2xl bg-secondary/45 border border-border/70 flex items-center justify-between gap-3 group hover:border-primary/40 transition-all">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="p-2.5 rounded-xl bg-primary/10 text-primary shrink-0">
+                      <Mail size={17} />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h4 className="text-[10px] font-mono font-semibold text-muted-foreground uppercase">Email</h4>
+                      <a
+                        href="mailto:gorintalanithin@gmail.com"
+                        className="text-xs sm:text-sm font-semibold text-foreground hover:text-primary transition-colors break-all block"
+                      >
+                        gorintalanithin@gmail.com
+                      </a>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => handleCopy("gorintalanithin@gmail.com", "email")}
+                    className="p-2 rounded-xl bg-card hover:bg-primary hover:text-primary-foreground border border-border transition-all text-muted-foreground cursor-pointer shrink-0"
+                    title="Copy email to clipboard"
+                  >
+                    {copiedItem === "email" ? <Check size={15} className="text-emerald-500" /> : <Copy size={15} />}
+                  </button>
+                </div>
+
+                {/* Phone Tile */}
+                <div className="p-3.5 rounded-2xl bg-secondary/45 border border-border/70 flex items-center justify-between gap-3 group hover:border-primary/40 transition-all">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2.5 rounded-xl bg-primary/10 text-primary shrink-0">
+                      <Phone size={17} />
+                    </div>
+                    <div>
+                      <h4 className="text-[10px] font-mono font-semibold text-muted-foreground uppercase">Phone / WhatsApp</h4>
+                      <a
+                        href="tel:+918790474590"
+                        className="text-xs sm:text-sm font-semibold text-foreground hover:text-primary transition-colors"
+                      >
+                        +91 8790474590
+                      </a>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => handleCopy("+918790474590", "phone")}
+                    className="p-2 rounded-xl bg-card hover:bg-primary hover:text-primary-foreground border border-border transition-all text-muted-foreground cursor-pointer shrink-0"
+                    title="Copy phone to clipboard"
+                  >
+                    {copiedItem === "phone" ? <Check size={15} className="text-emerald-500" /> : <Copy size={15} />}
+                  </button>
+                </div>
+
+                {/* Location Tile */}
+                <div className="p-3.5 rounded-2xl bg-secondary/45 border border-border/70 flex items-center gap-3">
+                  <div className="p-2.5 rounded-xl bg-primary/10 text-primary shrink-0">
+                    <MapPin size={17} />
                   </div>
                   <div>
-                    <h4 className="text-xs font-mono font-semibold text-muted-foreground uppercase">Phone / WhatsApp</h4>
-                    <a
-                      href="tel:+918790474590"
-                      className="text-sm font-semibold text-foreground hover:text-primary transition-colors"
-                    >
-                      +91 8790474590
-                    </a>
+                    <h4 className="text-[10px] font-mono font-semibold text-muted-foreground uppercase">Location</h4>
+                    <p className="text-xs sm:text-sm font-semibold text-foreground">
+                      JNTU, Kukatpally, Hyderabad, India
+                    </p>
                   </div>
-                </div>
-
-                <button
-                  onClick={() => handleCopy("+918790474590", "phone")}
-                  className="p-2 rounded-xl bg-secondary hover:bg-primary hover:text-primary-foreground transition-all text-muted-foreground cursor-pointer"
-                  title="Copy phone to clipboard"
-                >
-                  {copiedItem === "phone" ? <Check size={16} className="text-emerald-500" /> : <Copy size={16} />}
-                </button>
-              </div>
-
-              {/* Location Card */}
-              <div className="p-4 rounded-2xl bg-card/60 backdrop-blur-md border border-border/70 flex items-center gap-3.5">
-                <div className="p-2.5 rounded-xl bg-primary/10 text-primary">
-                  <MapPin size={20} />
-                </div>
-                <div>
-                  <h4 className="text-xs font-mono font-semibold text-muted-foreground uppercase">Location</h4>
-                  <p className="text-sm font-semibold text-foreground">
-                    JNTU, Kukatpally, Hyderabad, India
-                  </p>
                 </div>
               </div>
             </div>
 
-            {/* Social Connects */}
-            <div className="pt-4">
-              <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
-                Social Profiles & Networks
-              </h4>
-              <div className="flex space-x-3">
+            {/* Social Bento Tile */}
+            <div className="bento-card p-5 flex items-center justify-between gap-3">
+              <div>
+                <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-foreground">
+                  Social Profiles
+                </h4>
+                <p className="text-[11px] text-muted-foreground">Connect on dev &amp; social networks</p>
+              </div>
+              <div className="flex items-center gap-2">
                 <a
                   href="https://www.linkedin.com/in/nithin-gorintala"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-3 rounded-2xl bg-secondary/60 hover:bg-primary/10 border border-border hover:border-primary/40 text-foreground/80 hover:text-primary transition-all duration-300 hover:scale-105"
+                  className="p-2.5 rounded-xl bg-secondary/60 hover:bg-primary/15 border border-border hover:border-primary/40 text-foreground/80 hover:text-primary transition-all"
                   aria-label="LinkedIn Profile"
                 >
-                  <Linkedin size={20} />
+                  <Linkedin size={18} />
                 </a>
                 <a
                   href="https://github.com/nithintechie123"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-3 rounded-2xl bg-secondary/60 hover:bg-primary/10 border border-border hover:border-primary/40 text-foreground/80 hover:text-primary transition-all duration-300 hover:scale-105"
+                  className="p-2.5 rounded-xl bg-secondary/60 hover:bg-primary/15 border border-border hover:border-primary/40 text-foreground/80 hover:text-primary transition-all"
                   aria-label="GitHub Profile"
                 >
-                  <GithubIcon size={20} />
+                  <GithubIcon size={18} />
                 </a>
                 <a
                   href="https://www.instagram.com/nithin______8790?igsh=MWIwYnF6ZnlreXZ6bQ=="
                   target="_blank"
                   rel="noreferrer"
-                  className="p-3 rounded-2xl bg-secondary/60 hover:bg-primary/10 border border-border hover:border-primary/40 text-foreground/80 hover:text-primary transition-all duration-300 hover:scale-105"
+                  className="p-2.5 rounded-xl bg-secondary/60 hover:bg-primary/15 border border-border hover:border-primary/40 text-foreground/80 hover:text-primary transition-all"
                   aria-label="Instagram Profile"
                 >
-                  <Instagram size={20} />
+                  <Instagram size={18} />
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Contact Form Card */}
-          <div className="bg-card/80 backdrop-blur-md p-8 rounded-3xl border border-border/80 shadow-xl relative overflow-hidden text-left">
+          {/* Contact Form Bento Card */}
+          <div className="lg:col-span-7 bento-card p-6 sm:p-8 relative overflow-hidden text-left">
             {status.success ? (
               <div className="flex flex-col items-center justify-center py-12 text-center space-y-6 animate-fade-in">
                 <div className="relative">

@@ -74,65 +74,74 @@ const ProjectsSection = ({ onSelectProject }) => {
   }, [searchQuery, selectedTag]);
 
   return (
-    <section id="projects" className="py-24 px-4 relative bg-background">
-      <div className="container mx-auto max-w-5xl relative z-10">
-        <h2 className="text-2xl md:text-3xl font-display uppercase tracking-widest mb-4 text-center">
-          Featured <span className="text-primary">Projects</span>
-        </h2>
-        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Here are some of my recent production-ready and full-stack projects. Each project was carefully engineered with attention to clean code, architecture, and user experience.
-        </p>
+    <section id="projects" className="py-20 sm:py-24 px-4 relative">
+      <div className="container mx-auto max-w-6xl relative z-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 text-left">
+          <div>
+            <div className="section-eyebrow mb-3">
+              <Layers size={12} /> Selected Builds
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+              Featured <span className="text-primary">Projects</span>
+            </h2>
+          </div>
+          <p className="text-sm text-muted-foreground max-w-md">
+            Production-ready and full-stack applications engineered with clean architecture and responsive design.
+          </p>
+        </div>
 
-        {/* Search and Filters Container */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
-          {/* Search bar */}
-          <div className="relative flex-1 max-w-md">
-            <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted-foreground">
-              <Search size={18} />
-            </span>
-            <input
-              type="text"
-              placeholder="Search by title, tech stack (e.g. 'Node.js', 'React', 'MySQL')..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-full border border-border bg-card/60 backdrop-blur-md focus:outline-hidden focus:ring-2 focus:ring-primary text-sm text-foreground text-left"
-            />
+        {/* Bento Search & Filter Toolbar */}
+        <div className="bento-card p-4 sm:p-5 mb-8 space-y-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="relative flex-1 max-w-md">
+              <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted-foreground">
+                <Search size={17} />
+              </span>
+              <input
+                type="text"
+                placeholder="Search by title or tech stack..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-border bg-secondary/50 focus:outline-hidden focus:ring-2 focus:ring-primary text-sm text-foreground text-left"
+              />
+            </div>
+
+            <div className="text-xs text-muted-foreground font-mono">
+              Showing <span className="text-foreground font-semibold">{filteredProjects.length}</span> of {projects.length} builds
+            </div>
           </div>
 
-          {/* Quick Info / Results count */}
-          <div className="text-sm text-muted-foreground font-medium md:text-right font-mono">
-            Showing {filteredProjects.length} of {projects.length} projects
+          <div className="flex flex-wrap gap-2 justify-start pt-2 border-t border-border/50">
+            {allTags.map((tag) => (
+              <button
+                key={tag}
+                onClick={() => setSelectedTag(tag)}
+                className={cn(
+                  "px-3 py-1.5 text-xs font-mono font-semibold rounded-xl border transition-all duration-300 cursor-pointer",
+                  selectedTag === tag
+                    ? "bg-primary text-primary-foreground border-primary shadow-xs"
+                    : "bg-secondary/50 text-foreground/80 border-border hover:border-primary/50 hover:bg-secondary"
+                )}
+              >
+                {tag}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Tag Filters */}
-        <div className="flex flex-wrap gap-2 mb-10 justify-start">
-          {allTags.map((tag) => (
-            <button
-              key={tag}
-              onClick={() => setSelectedTag(tag)}
-              className={cn(
-                "px-3.5 py-1.5 text-xs font-semibold rounded-full border transition-all duration-300 cursor-pointer",
-                selectedTag === tag
-                  ? "bg-primary text-primary-foreground border-primary shadow-xs"
-                  : "bg-card text-foreground/80 border-border hover:border-primary/50 hover:bg-secondary/40"
-              )}
-            >
-              {tag}
-            </button>
-          ))}
-        </div>
-
-        {/* Project Cards Grid */}
+        {/* Project Bento Grid */}
         {filteredProjects.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {filteredProjects.map((project) => (
               <div
                 key={project.id}
-                className="group bg-card/70 backdrop-blur-md border border-border/70 hover:border-primary/40 rounded-3xl overflow-hidden transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:scale-[1.01] animate-fade-in text-left relative"
+                className="group bento-card overflow-hidden flex flex-col justify-between text-left relative"
               >
                 <div>
-                  <div className="h-52 sm:h-56 overflow-hidden relative cursor-pointer" onClick={() => onSelectProject?.(project)}>
+                  <div
+                    className="h-56 sm:h-60 overflow-hidden relative cursor-pointer bg-muted"
+                    onClick={() => onSelectProject?.(project)}
+                  >
                     <img
                       src={project.image}
                       alt={project.title}
@@ -142,20 +151,19 @@ const ProjectsSection = ({ onSelectProject }) => {
                           "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=600";
                       }}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-60" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-80" />
 
-                    {/* Quick case study trigger pill on image */}
-                    <div className="absolute top-4 right-4 bg-background/80 backdrop-blur-md border border-border/80 px-3 py-1 rounded-full text-xs font-mono font-semibold flex items-center gap-1.5 text-foreground opacity-90 group-hover:opacity-100 transition-opacity shadow-md">
-                      <Eye size={12} /> Case Study
+                    <div className="absolute top-4 right-4 bg-card/85 backdrop-blur-md border border-border/80 px-3 py-1 rounded-full text-xs font-mono font-semibold flex items-center gap-1.5 text-foreground shadow-sm">
+                      <Eye size={12} className="text-primary" /> Case Study
                     </div>
                   </div>
 
                   <div className="p-6 sm:p-7">
-                    <div className="flex flex-wrap gap-1.5 mb-4">
+                    <div className="flex flex-wrap gap-1.5 mb-3">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="px-2.5 py-0.5 text-[11px] font-mono font-medium rounded-full bg-primary/10 text-primary border border-primary/15"
+                          className="px-2.5 py-0.5 text-[11px] font-mono font-medium rounded-lg bg-primary/10 text-primary border border-primary/15"
                         >
                           {tag}
                         </span>
@@ -168,21 +176,21 @@ const ProjectsSection = ({ onSelectProject }) => {
                     >
                       {project.title}
                     </h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+                    <p className="text-muted-foreground text-sm leading-relaxed">
                       {project.description}
                     </p>
                   </div>
                 </div>
 
-                <div className="px-6 sm:px-7 pb-6 pt-2 border-t border-border/30 flex flex-wrap items-center justify-between gap-3 mt-auto">
+                <div className="px-6 sm:px-7 py-4 border-t border-border/50 flex flex-wrap items-center justify-between gap-3 bg-secondary/20">
                   <button
                     onClick={() => onSelectProject?.(project)}
                     className="text-xs font-semibold text-primary hover:underline flex items-center gap-1.5 cursor-pointer"
                   >
-                    <Layers size={14} /> Architecture & Details
+                    <Layers size={14} /> Architecture &amp; Details
                   </button>
 
-                  <div className="flex space-x-4">
+                  <div className="flex items-center gap-4">
                     {project.demoUrl && (
                       <a
                         href={project.demoUrl}
@@ -190,7 +198,7 @@ const ProjectsSection = ({ onSelectProject }) => {
                         rel="noreferrer"
                         className="text-foreground/80 hover:text-primary transition-colors flex items-center gap-1.5 text-xs font-semibold"
                       >
-                        <ExternalLink size={15} /> Demo
+                        <ExternalLink size={14} /> Demo
                       </a>
                     )}
                     {project.githubUrl && (
@@ -200,7 +208,7 @@ const ProjectsSection = ({ onSelectProject }) => {
                         rel="noreferrer"
                         className="text-foreground/80 hover:text-primary transition-colors flex items-center gap-1.5 text-xs font-semibold"
                       >
-                        <Github size={15} /> Code
+                        <Github size={14} /> Code
                       </a>
                     )}
                   </div>
@@ -209,8 +217,8 @@ const ProjectsSection = ({ onSelectProject }) => {
             ))}
           </div>
         ) : (
-          <div className="text-center py-12 rounded-3xl border border-dashed border-border p-6 bg-card/20">
-            <Filter className="mx-auto h-12 w-12 text-muted-foreground/60 mb-3" />
+          <div className="bento-card text-center py-12 p-6">
+            <Filter className="mx-auto h-10 w-10 text-muted-foreground/60 mb-3" />
             <h3 className="text-lg font-semibold text-foreground">
               No projects found
             </h3>
@@ -220,14 +228,22 @@ const ProjectsSection = ({ onSelectProject }) => {
           </div>
         )}
 
-        <div className="text-center mt-16">
+        <div className="mt-10 bento-card p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
+          <div>
+            <h3 className="text-base sm:text-lg font-bold text-foreground">
+              Want to explore more codebases &amp; experiments?
+            </h3>
+            <p className="text-xs sm:text-sm text-muted-foreground">
+              Browse all full-stack repositories, branches, and UI components on GitHub.
+            </p>
+          </div>
           <a
             href="https://github.com/nithintechie123"
             target="_blank"
             rel="noreferrer"
-            className="cosmic-button w-fit flex items-center mx-auto gap-2"
+            className="cosmic-button w-fit shrink-0 inline-flex items-center gap-2"
           >
-            Check All Repositories on GitHub <ArrowRight size={16} />
+            View GitHub <ArrowRight size={15} />
           </a>
         </div>
       </div>

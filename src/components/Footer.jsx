@@ -3,7 +3,8 @@ import React from "react";
 
 const Footer = () => {
   return (
-    <footer className="py-12 px-4 sm:px-6 md:px-8 bg-card/40 relative border-t border-border mt-12 flex flex-col justify-center items-center gap-6 text-center overflow-x-hidden">
+    <footer className="py-12 px-4 sm:px-6 md:px-8 bg-card/50 relative border-t border-border mt-12 overflow-x-hidden">
+      <div className="container mx-auto max-w-6xl flex flex-col justify-center items-center gap-6 text-center">
       {/* Brand & Tagline */}
       <div className="space-y-2">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-[11px] font-mono text-blue-400">
@@ -85,6 +86,7 @@ const Footer = () => {
       >
         <ArrowUp size={18}/>
       </a>
+      </div>
     </footer>
   );
 };
