@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { initialPosts, storageKey } from "../data/blogPosts";
-import ThemeToggle from "../components/ThemeToggle";
 import StarBackground from "../components/StarBackground";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -87,7 +86,6 @@ const Blog = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      <ThemeToggle />
       <StarBackground />
       <Navbar />
 

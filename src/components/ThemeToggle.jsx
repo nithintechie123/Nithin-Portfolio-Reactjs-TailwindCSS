@@ -34,16 +34,16 @@ const ThemeToggle = () => {
     <button
       onClick={toggleTheme}
       className={cn(
-        "fixed top-5 right-18 sm:top-3 sm:right-4 z-50 p-2 rounded-full transition-all duration-300",
+        "p-2 rounded-full transition-all duration-300 shrink-0",
         "bg-card/90 backdrop-blur-md border border-primary/20",
         "shadow-md shadow-primary/5 hover:scale-110 active:scale-95 hover:shadow-lg focus:outline-none cursor-pointer"
       )}
       aria-label="Toggle theme"
     >
       {isDarkMode ? (
-        <Sun className="h-5 w-5 sm:h-6 sm:w-6 text-amber-400 animate-pulse-subtle" />
+        <Sun className="h-4 w-4 sm:h-[18px] sm:w-[18px] text-amber-400 animate-pulse-subtle" />
       ) : (
-        <Moon className="h-5 w-5 sm:h-6 sm:w-6 text-violet-600 dark:text-violet-400" />
+        <Moon className="h-4 w-4 sm:h-[18px] sm:w-[18px] text-violet-600 dark:text-violet-400" />
       )}
     </button>
   );

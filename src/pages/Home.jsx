@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import ThemeToggle from "../components/ThemeToggle";
 import StarBackground from "../components/StarBackground";
 import SpotlightEffect from "../components/SpotlightEffect";
 import CommandPalette from "../components/CommandPalette";

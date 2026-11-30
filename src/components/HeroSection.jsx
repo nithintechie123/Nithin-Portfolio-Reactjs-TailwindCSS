@@ -27,7 +27,7 @@ const HeroSection = ({ onOpenCommandPalette }) => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center px-3 sm:px-4 pt-28 pb-16 md:py-0 overflow-x-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-center px-3 sm:px-4 pt-28 pb-20 overflow-x-hidden"
     >
       <div className="container max-w-6xl mx-auto z-10 w-full">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
@@ -75,11 +75,10 @@ const HeroSection = ({ onOpenCommandPalette }) => {
                 STATUS:
               </span>
               <span
-                className={`transition-all duration-300 truncate ${
-                  fadeState
+                className={`transition-all duration-300 truncate ${fadeState
                     ? "opacity-100 translate-y-0 text-foreground font-semibold"
                     : "opacity-0 -translate-y-1 text-primary"
-                }`}
+                  }`}
               >
                 {roles[currentRoleIndex]}
               </span>

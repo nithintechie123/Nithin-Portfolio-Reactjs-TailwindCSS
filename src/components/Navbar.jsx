@@ -53,11 +53,11 @@ const Navbar = ({ onOpenCommandPalette }) => {
           : "py-5 bg-transparent"
       )}
     >
-      <div className="container mx-auto flex items-center justify-between">
+      <div className="container mx-auto flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <a
           href="#hero"
-          className="text-base sm:text-lg font-display uppercase tracking-widest text-primary flex items-center gap-1 cursor-pointer group"
+          className="text-base sm:text-lg font-display uppercase tracking-widest text-primary flex items-center gap-1 cursor-pointer group shrink-0 whitespace-nowrap"
         >
           <span className="relative z-10 flex items-center gap-1.5">
             <span className="text-glow text-foreground group-hover:text-primary transition-colors">
@@ -68,8 +68,8 @@ const Navbar = ({ onOpenCommandPalette }) => {
         </a>
 
         {/* Desktop nav links */}
-        <div className="hidden lg:flex items-center space-x-6">
-          <div className="flex items-center space-x-1 p-1 rounded-full bg-card/60 backdrop-blur-md border border-border/60">
+        <div className="hidden lg:flex items-center gap-3 xl:gap-5">
+          <div className="flex items-center gap-0.5 xl:gap-1 p-1 rounded-full bg-card/60 backdrop-blur-md border border-border/60">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -77,7 +77,7 @@ const Navbar = ({ onOpenCommandPalette }) => {
                   key={item.name}
                   href={item.href}
                   className={cn(
-                    "px-3.5 py-1.5 rounded-full text-[11px] font-display uppercase tracking-wider transition-all duration-300",
+                    "px-2.5 xl:px-3.5 py-1.5 rounded-full text-[11px] font-display uppercase tracking-wider whitespace-nowrap transition-all duration-300",
                     isActive
                       ? "bg-primary text-primary-foreground font-semibold shadow-xs"
                       : "text-foreground/75 hover:text-primary hover:bg-secondary/40"
@@ -93,7 +93,7 @@ const Navbar = ({ onOpenCommandPalette }) => {
           {onOpenCommandPalette && (
             <button
               onClick={onOpenCommandPalette}
-              className="p-2 rounded-full bg-secondary/50 hover:bg-secondary text-muted-foreground hover:text-foreground border border-border transition-all cursor-pointer flex items-center gap-1.5 text-xs"
+              className="p-2 rounded-full bg-secondary/50 hover:bg-secondary text-muted-foreground hover:text-foreground border border-border transition-all cursor-pointer flex items-center gap-1.5 text-xs shrink-0"
               title="Search & Quick Actions (Ctrl + K)"
             >
               <Search size={15} />
@@ -108,7 +108,7 @@ const Navbar = ({ onOpenCommandPalette }) => {
             href="https://drive.google.com/file/d/1WWkE7GCxTfqfa23S2_mzfkiNl9fZd6w0/view?usp=drive_link"
             target="_blank"
             rel="noreferrer"
-            className="px-4 py-1.5 rounded-full border border-primary/40 hover:border-primary text-primary hover:bg-primary/10 text-xs font-semibold uppercase font-display tracking-wider flex items-center gap-1.5 transition-all duration-300"
+            className="px-4 py-1.5 rounded-full border border-primary/40 hover:border-primary text-primary hover:bg-primary/10 text-xs font-semibold uppercase font-display tracking-wider flex items-center gap-1.5 transition-all duration-300 shrink-0 whitespace-nowrap"
           >
             <FileText size={13} /> Resume
           </a>
