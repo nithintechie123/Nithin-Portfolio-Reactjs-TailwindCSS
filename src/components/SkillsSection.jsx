@@ -73,24 +73,8 @@ const skillsData = [
     description: "Relational Modeling, Indexing, Complex Joins, Transactions, Queries",
     tags: ["Database", "SQL"],
   },
-  {
-    name: "SQLite & MongoDB",
-    category: "backend",
-    level: "Proficient",
-    iconColor: "#47A248",
-    description: "Embedded databases, Document stores, CRUD operations",
-    tags: ["Database", "NoSQL"],
-  },
 
   // Languages & Core
-  {
-    name: "Java (OOPs & Core)",
-    category: "core",
-    level: "Proficient",
-    iconColor: "#ED8B00",
-    description: "Object-Oriented Programming, Collections, Exception Handling, Streams",
-    tags: ["Core", "Language"],
-  },
   {
     name: "Data Structures & Algos",
     category: "core",
