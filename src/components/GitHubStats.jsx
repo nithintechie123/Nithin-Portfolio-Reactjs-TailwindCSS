@@ -3,7 +3,7 @@ import { Github, GitPullRequest, Star, Code2, Sparkles } from "lucide-react";
 
 const GitHubStats = () => {
   return (
-    <section className="py-16 px-4 relative">
+    <section className="py-7 sm:py-8 px-4 relative">
       <div className="container mx-auto max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* Left Bento CTA Tile */}

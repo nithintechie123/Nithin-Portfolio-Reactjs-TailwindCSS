@@ -139,7 +139,7 @@ const Navbar = ({ onOpenCommandPalette }) => {
 
           {/* Resume Quick CTA */}
           <a
-            href="https://drive.google.com/file/d/1WWkE7GCxTfqfa23S2_mzfkiNl9fZd6w0/view?usp=drive_link"
+            href="https://drive.google.com/file/d/1JvJ-kO6yl0lBBhJ1_r08cN3JV4wGw-G-/view?usp=drive_link"
             target="_blank"
             rel="noreferrer"
             className="px-4 py-1.5 rounded-full border border-primary/40 hover:border-primary text-primary hover:bg-primary/10 text-xs font-semibold uppercase font-display tracking-wider flex items-center gap-1.5 transition-all duration-300 shrink-0 whitespace-nowrap"
@@ -206,7 +206,7 @@ const Navbar = ({ onOpenCommandPalette }) => {
 
             <div className="pt-4 border-t border-border flex flex-col gap-3">
               <a
-                href="https://drive.google.com/file/d/1WWkE7GCxTfqfa23S2_mzfkiNl9fZd6w0/view?usp=drive_link"
+                href="https://drive.google.com/file/d/1JvJ-kO6yl0lBBhJ1_r08cN3JV4wGw-G-/view?usp=drive_link"
                 target="_blank"
                 rel="noreferrer"
                 className="cosmic-button flex items-center justify-center gap-2"

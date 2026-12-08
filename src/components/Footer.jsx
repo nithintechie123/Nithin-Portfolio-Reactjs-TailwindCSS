@@ -19,7 +19,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="py-12 px-4 sm:px-6 md:px-8 bg-card/50 relative border-t border-border mt-12 overflow-x-hidden">
+    <footer className="py-8 px-4 sm:px-6 md:px-8 bg-card/50 relative border-t border-border mt-4 overflow-x-hidden">
       <div className="container mx-auto max-w-6xl flex flex-col justify-center items-center gap-6 text-center">
       {/* Brand & Tagline */}
       <div className="space-y-2">

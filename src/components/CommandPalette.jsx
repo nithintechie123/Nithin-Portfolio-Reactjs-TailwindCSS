@@ -151,7 +151,7 @@ const CommandPalette = ({ isOpen, onClose, onSelectProject }) => {
         badge: "PDF",
         perform: () => {
           window.open(
-            "https://drive.google.com/file/d/1WWkE7GCxTfqfa23S2_mzfkiNl9fZd6w0/view?usp=drive_link",
+            "https://drive.google.com/file/d/1JvJ-kO6yl0lBBhJ1_r08cN3JV4wGw-G-/view?usp=drive_link",
             "_blank"
           );
           onClose();

@@ -87,7 +87,7 @@ const Home = () => {
         {/* Blog Teaser Section */}
         <section
           id="blog"
-          className="w-full py-16 px-4 text-left"
+          className="w-full py-7 sm:py-8 px-4 text-left"
         >
           <div className="container mx-auto max-w-6xl bento-card p-8 sm:p-10 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-72 h-72 bg-primary/10 rounded-full blur-3xl pointer-events-none" />

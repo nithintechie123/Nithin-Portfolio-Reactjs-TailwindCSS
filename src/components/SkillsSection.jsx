@@ -198,10 +198,10 @@ const SkillsSection = () => {
   return (
     <section
       id="skills"
-      className="py-20 sm:py-24 px-4 relative"
+      className="py-8 sm:py-10 px-4 relative"
     >
       <div className="container mx-auto max-w-6xl relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 text-left">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5 text-left">
           <div>
             <div className="section-eyebrow mb-3">
               <Cpu size={12} /> Tech Stack

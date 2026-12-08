@@ -175,7 +175,7 @@ const HeroSection = ({ onOpenCommandPalette }) => {
       </div>
 
       {/* Main Hero Bento Showcase (Glides In Smoothly as Zoom Stage Scrolls Away) */}
-      <div className="-mt-[45vh] relative z-10 min-h-screen flex flex-col items-center justify-center px-3 sm:px-4 pt-28 pb-20">
+      <div className="-mt-[45vh] relative z-10 flex flex-col items-center justify-center px-3 sm:px-4 pt-24 pb-8">
         <div className="container max-w-6xl mx-auto z-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
             {/* Primary Hero Intro Bento Tile */}
@@ -252,7 +252,7 @@ const HeroSection = ({ onOpenCommandPalette }) => {
                   Get in Touch
                 </a>
                 <a
-                  href="https://drive.google.com/file/d/1WWkE7GCxTfqfa23S2_mzfkiNl9fZd6w0/view?usp=drive_link"
+                  href="https://drive.google.com/file/d/1JvJ-kO6yl0lBBhJ1_r08cN3JV4wGw-G-/view?usp=drive_link"
                   target="_blank"
                   rel="noreferrer"
                   className="px-4 py-2.5 rounded-full border border-primary/35 hover:border-primary text-primary hover:bg-primary/10 text-xs font-display uppercase tracking-wider font-semibold flex items-center gap-1.5 transition-all duration-300"
@@ -355,7 +355,7 @@ const HeroSection = ({ onOpenCommandPalette }) => {
           </div>
         </div>
 
-        <div className="hidden sm:flex mt-10 flex-col items-center animate-bounce">
+        <div className="hidden sm:flex mt-4 flex-col items-center animate-bounce">
           <span className="text-[10px] text-muted-foreground mb-1 font-mono uppercase tracking-wider">
             Explore Tracks
           </span>

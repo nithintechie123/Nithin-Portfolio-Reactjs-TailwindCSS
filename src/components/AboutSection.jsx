@@ -5,9 +5,9 @@ const focusAreas = ["Clean Architecture", "RESTful APIs", "Responsive UI", "Rela
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-20 sm:py-24 px-4 relative">
+    <section id="about" className="py-8 sm:py-10 px-4 relative">
       <div className="container mx-auto max-w-6xl">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 text-left">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5 text-left">
           <div>
             <div className="section-eyebrow mb-3">
               <Sparkles size={12} /> About Me
@@ -42,7 +42,7 @@ const AboutSection = () => {
                 Get in Touch
               </a>
               <a
-                href="https://drive.google.com/file/d/1WWkE7GCxTfqfa23S2_mzfkiNl9fZd6w0/view?usp=drive_link"
+                href="https://drive.google.com/file/d/1JvJ-kO6yl0lBBhJ1_r08cN3JV4wGw-G-/view?usp=drive_link"
                 target="_blank"
                 rel="noreferrer"
                 className="px-5 py-2.5 rounded-full border border-primary/40 text-primary hover:bg-primary/10 transition-colors duration-300 text-xs font-display uppercase tracking-wider font-semibold inline-flex items-center gap-1.5"
