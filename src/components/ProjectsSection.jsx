@@ -1,6 +1,7 @@
 import { ArrowRight, ExternalLink, Github, Search, Filter, Layers, Eye } from "lucide-react";
 import React, { useState, useMemo } from "react";
 import cn from "../lib/utils";
+import govoImage from "../assets/govo nobg.webp";
 
 export const projects = [
   {
@@ -42,6 +43,26 @@ export const projects = [
       "Achieved fluid CSS animations and 60fps scrolling on mobile devices without layout thrashing.",
     demoUrl: "https://nithinspotifyclone.netlify.app",
     githubUrl: "https://github.com/nithintechie123/Spotify-Clone",
+  },
+  {
+    id: 3,
+    title: "Govo (Go & Explore)",
+    description:
+      "A collaborative group travel planner built with React, Tailwind CSS, Node.js, and MySQL featuring interactive maps, day-wise itineraries, and shared trip workspaces.",
+    longDescription:
+      "Govo helps groups plan trips together in one place—featuring secure JWT authentication, role-based trip invitations, OpenStreetMap place discovery with Leaflet pins, day-by-day itineraries, and Cloudinary image uploads.",
+    image: govoImage,
+    tags: ["React", "Tailwind CSS", "Node.js", "Express", "MySQL", "Leaflet"],
+    features: [
+      "JWT Auth with Rotating Refresh Sessions",
+      "Role-Based Trips & Email/Link Invitations",
+      "Interactive Leaflet Maps & Place Search",
+      "Day-Wise Itinerary Builder & Reordering",
+    ],
+    challenges:
+      "Handled rotating refresh-token race conditions on concurrent requests and built rate-limited geocoding caching for OpenStreetMap search.",
+    demoUrl: "https://your-govo-demo-url.vercel.app",
+    githubUrl: "https://github.com/nithintechie123/Govo",
   },
 ];
 
