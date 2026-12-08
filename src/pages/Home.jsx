@@ -13,12 +13,26 @@ import CertificationsSection from "../components/CertificationsSection";
 import GitHubStats from "../components/GitHubStats";
 import ContactSection from "../components/ContactSection";
 import Footer from "../components/Footer";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { BookOpen, ArrowRight } from "lucide-react";
 
 const Home = () => {
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
+  const location = useLocation();
+
+  // Scroll to hash section when navigating to /#section from routes like /blog
+  useEffect(() => {
+    if (!location.hash) return;
+    const targetId = location.hash.slice(1);
+    const timer = setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+    }, 80);
+    return () => clearTimeout(timer);
+  }, [location.hash]);
 
   // Global keyboard shortcut for Command Palette (Ctrl+K or Cmd+K)
   useEffect(() => {

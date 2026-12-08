@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import cn from "../lib/utils";
-import { Menu, X, Search, FileText, Sparkles } from "lucide-react";
+import { Menu, X, Search, FileText } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 const navItems = [
@@ -18,10 +19,16 @@ const Navbar = ({ onOpenCommandPalette }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const isBlogRoute = location.pathname.startsWith("/blog");
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
+
+      if (isBlogRoute) return;
 
       // Scrollspy calculation
       const sections = ["hero", "about", "timeline", "skills", "projects", "certifications", "contact"];
@@ -40,9 +47,30 @@ const Navbar = ({ onOpenCommandPalette }) => {
       }
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isBlogRoute]);
+
+  const handleNavClick = (event, item) => {
+    setIsMenuOpen(false);
+    if (item.href.startsWith("/")) {
+      return;
+    }
+
+    event.preventDefault();
+    if (location.pathname !== "/") {
+      navigate(`/${item.href}`);
+      return;
+    }
+
+    const targetId = item.href.slice(1);
+    const element = document.getElementById(targetId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+      window.history.replaceState(null, "", item.href);
+    }
+  };
 
   return (
     <nav
@@ -55,8 +83,9 @@ const Navbar = ({ onOpenCommandPalette }) => {
     >
       <div className="container mx-auto flex items-center justify-between gap-4">
         {/* Brand Logo */}
-        <a
-          href="#hero"
+        <Link
+          to="/#hero"
+          onClick={(e) => handleNavClick(e, { href: "#hero" })}
           className="text-base sm:text-lg font-display uppercase tracking-widest text-primary flex items-center gap-1 cursor-pointer group shrink-0 whitespace-nowrap"
         >
           <span className="relative z-10 flex items-center gap-1.5">
@@ -65,23 +94,30 @@ const Navbar = ({ onOpenCommandPalette }) => {
             </span>
             <span className="text-primary font-bold">.dev</span>
           </span>
-        </a>
+        </Link>
 
         {/* Desktop nav links */}
         <div className="hidden lg:flex items-center gap-3 xl:gap-5">
           <div className="flex items-center gap-0.5 xl:gap-1 p-1 rounded-full bg-card/60 backdrop-blur-md border border-border/60">
             {navItems.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
+              const isActive = isBlogRoute ? item.id === "blog" : activeSection === item.id;
+              const linkClass = cn(
+                "px-2.5 xl:px-3.5 py-1.5 rounded-full text-[11px] font-display uppercase tracking-wider whitespace-nowrap transition-all duration-300",
+                isActive
+                  ? "bg-primary text-primary-foreground font-semibold shadow-xs"
+                  : "text-foreground/75 hover:text-primary hover:bg-secondary/40"
+              );
+
+              return item.href.startsWith("/") ? (
+                <Link key={item.name} to={item.href} className={linkClass}>
+                  {item.name}
+                </Link>
+              ) : (
                 <a
                   key={item.name}
                   href={item.href}
-                  className={cn(
-                    "px-2.5 xl:px-3.5 py-1.5 rounded-full text-[11px] font-display uppercase tracking-wider whitespace-nowrap transition-all duration-300",
-                    isActive
-                      ? "bg-primary text-primary-foreground font-semibold shadow-xs"
-                      : "text-foreground/75 hover:text-primary hover:bg-secondary/40"
-                  )}
+                  onClick={(e) => handleNavClick(e, item)}
+                  className={linkClass}
                 >
                   {item.name}
                 </a>
@@ -146,16 +182,27 @@ const Navbar = ({ onOpenCommandPalette }) => {
           )}
         >
           <div className="flex flex-col space-y-6 text-center w-full max-w-xs">
-            {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className="text-lg font-display uppercase tracking-widest text-foreground/80 hover:text-primary transition-colors duration-300 py-1"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {item.name}
-              </a>
-            ))}
+            {navItems.map((item) =>
+              item.href.startsWith("/") ? (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className="text-lg font-display uppercase tracking-widest text-foreground/80 hover:text-primary transition-colors duration-300 py-1"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {item.name}
+                </Link>
+              ) : (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className="text-lg font-display uppercase tracking-widest text-foreground/80 hover:text-primary transition-colors duration-300 py-1"
+                  onClick={(e) => handleNavClick(e, item)}
+                >
+                  {item.name}
+                </a>
+              )
+            )}
 
             <div className="pt-4 border-t border-border flex flex-col gap-3">
               <a

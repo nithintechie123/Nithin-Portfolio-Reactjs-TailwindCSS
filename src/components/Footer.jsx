@@ -1,7 +1,23 @@
 import { ArrowUp, Github, Linkedin, Instagram, Mail } from "lucide-react";
 import React from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const Footer = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleSectionLink = (event, hash) => {
+    event.preventDefault();
+    if (location.pathname !== "/") {
+      navigate(`/${hash}`);
+      return;
+    }
+    const element = document.getElementById(hash.slice(1));
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <footer className="py-12 px-4 sm:px-6 md:px-8 bg-card/50 relative border-t border-border mt-12 overflow-x-hidden">
       <div className="container mx-auto max-w-6xl flex flex-col justify-center items-center gap-6 text-center">
@@ -19,12 +35,12 @@ const Footer = () => {
 
       {/* Quick Navigation Links */}
       <div className="flex flex-wrap justify-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium">
-        <a href="#hero" className="text-muted-foreground hover:text-primary transition-colors duration-300">Home</a>
-        <a href="#about" className="text-muted-foreground hover:text-primary transition-colors duration-300">About</a>
-        <a href="#skills" className="text-muted-foreground hover:text-primary transition-colors duration-300">Skills</a>
-        <a href="#projects" className="text-muted-foreground hover:text-primary transition-colors duration-300">Builds</a>
-        <a href="#timeline" className="text-muted-foreground hover:text-primary transition-colors duration-300">Journey</a>
-        <a href="#contact" className="text-muted-foreground hover:text-primary transition-colors duration-300">Contact</a>
+        <a href="/#hero" onClick={(e) => handleSectionLink(e, "#hero")} className="text-muted-foreground hover:text-primary transition-colors duration-300">Home</a>
+        <a href="/#about" onClick={(e) => handleSectionLink(e, "#about")} className="text-muted-foreground hover:text-primary transition-colors duration-300">About</a>
+        <a href="/#skills" onClick={(e) => handleSectionLink(e, "#skills")} className="text-muted-foreground hover:text-primary transition-colors duration-300">Skills</a>
+        <a href="/#projects" onClick={(e) => handleSectionLink(e, "#projects")} className="text-muted-foreground hover:text-primary transition-colors duration-300">Builds</a>
+        <a href="/#timeline" onClick={(e) => handleSectionLink(e, "#timeline")} className="text-muted-foreground hover:text-primary transition-colors duration-300">Journey</a>
+        <a href="/#contact" onClick={(e) => handleSectionLink(e, "#contact")} className="text-muted-foreground hover:text-primary transition-colors duration-300">Contact</a>
       </div>
 
       {/* Social Icons Row */}
@@ -80,7 +96,8 @@ const Footer = () => {
 
       {/* Floating Scroll to Top button */}
       <a 
-        href="#hero" 
+        href="/#hero" 
+        onClick={(e) => handleSectionLink(e, "#hero")}
         className="mt-2 p-2.5 rounded-full bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 border border-blue-500/30 transition-all duration-300 hover:scale-110 active:scale-95 shadow-md shadow-blue-500/10 cursor-pointer flex items-center justify-center"
         aria-label="Scroll to top"
       >

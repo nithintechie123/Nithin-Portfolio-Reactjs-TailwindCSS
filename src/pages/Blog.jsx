@@ -12,8 +12,14 @@ const Blog = () => {
   const navigate = useNavigate();
   const [posts, setPosts] = useState(() => {
     if (typeof window === "undefined") return initialPosts;
-    const stored = window.localStorage.getItem(storageKey);
-    return stored ? JSON.parse(stored) : initialPosts;
+    try {
+      const stored = window.localStorage.getItem(storageKey);
+      if (!stored) return initialPosts;
+      const parsed = JSON.parse(stored);
+      return Array.isArray(parsed) ? parsed : initialPosts;
+    } catch {
+      return initialPosts;
+    }
   });
   
   const [form, setForm] = useState({ title: "", excerpt: "", content: "", author: "", category: "" });
@@ -21,8 +27,16 @@ const Blog = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
 
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [slug]);
+
+  useEffect(() => {
     if (typeof window !== "undefined") {
-      window.localStorage.setItem(storageKey, JSON.stringify(posts));
+      try {
+        window.localStorage.setItem(storageKey, JSON.stringify(posts));
+      } catch {
+        // Ignore storage quota errors
+      }
     }
   }, [posts]);
 
@@ -59,9 +73,19 @@ const Blog = () => {
       return;
     }
 
+    const baseSlug = form.title
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+    const fallbackSlug = baseSlug || `post-${Date.now()}`;
+    const uniqueSlug = posts.some((p) => p.slug === fallbackSlug)
+      ? `${fallbackSlug}-${Date.now().toString().slice(-4)}`
+      : fallbackSlug;
+
     const nextPost = {
       id: Date.now(),
-      slug: form.title.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+      slug: uniqueSlug,
       title: form.title,
       excerpt: form.excerpt || form.content.slice(0, 140) + (form.content.length > 140 ? "..." : ""),
       content: form.content,
@@ -112,7 +136,18 @@ const Blog = () => {
 
         <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <section className="space-y-6">
-            {selectedPost ? (
+            {slug && !selectedPost ? (
+              <div className="rounded-3xl border border-dashed border-border bg-card/80 p-8 text-center space-y-4">
+                <AlertTriangle className="mx-auto h-10 w-10 text-primary" />
+                <h2 className="text-2xl font-semibold">Article not found</h2>
+                <p className="text-sm text-muted-foreground max-w-md mx-auto">
+                  The article you requested could not be found or may have been deleted.
+                </p>
+                <Link to="/blog" className="cosmic-button inline-flex items-center gap-2 text-xs">
+                  <ArrowLeft size={14} /> Back to all articles
+                </Link>
+              </div>
+            ) : selectedPost ? (
               <article className="rounded-3xl border border-border/70 bg-card/80 p-8 text-left shadow-lg relative group">
                 <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
                   <div className="flex flex-wrap items-center gap-3 text-sm text-foreground/60">
