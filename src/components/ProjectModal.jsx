@@ -53,7 +53,13 @@ const ProjectModal = ({ project, onClose }) => {
 
             {/* Banner Overlaid Info */}
             <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
-              <div className="flex flex-wrap gap-1.5 mb-2">
+              <div className="flex flex-wrap items-center gap-1.5 mb-2">
+                {project.status && (
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-mono font-semibold bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/40 backdrop-blur-md inline-flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />
+                    {project.status}
+                  </span>
+                )}
                 {project.tags?.map((tag) => (
                   <span
                     key={tag}

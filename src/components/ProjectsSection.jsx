@@ -47,6 +47,7 @@ export const projects = [
   {
     id: 3,
     title: "Govo (Go & Explore)",
+    status: "Work in progress",
     description:
       "A collaborative group travel planner built with React, Tailwind CSS, Node.js, and MySQL featuring interactive maps, day-wise itineraries, and shared trip workspaces.",
     longDescription:
@@ -173,6 +174,13 @@ const ProjectsSection = ({ onSelectProject }) => {
                       }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-80" />
+
+                    {project.status && (
+                      <div className="absolute top-4 left-4 bg-amber-500/15 backdrop-blur-md border border-amber-500/40 px-3 py-1 rounded-full text-[11px] font-mono font-semibold flex items-center gap-1.5 text-amber-600 dark:text-amber-300 shadow-sm">
+                        <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />
+                        {project.status}
+                      </div>
+                    )}
 
                     <div className="absolute top-4 right-4 bg-card/85 backdrop-blur-md border border-border/80 px-3 py-1 rounded-full text-xs font-mono font-semibold flex items-center gap-1.5 text-foreground shadow-sm">
                       <Eye size={12} className="text-primary" /> Case Study
