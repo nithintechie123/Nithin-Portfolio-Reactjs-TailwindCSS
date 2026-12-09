@@ -21,7 +21,7 @@ export const projects = [
     ],
     challenges:
       "Optimized LLM prompt chaining and JSON structured outputs to guarantee 100% valid schema generation without hallucinations.",
-    demoUrl: "https://ai-recipe-generator-g7vy.vercel.app/",
+    demoUrl: "https://chefmate-nithin.vercel.app/",
     githubUrl: "https://github.com/nithintechie123/ai-recipe-generator",
   },
   {
