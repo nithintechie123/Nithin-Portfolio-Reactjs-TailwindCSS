@@ -6,7 +6,7 @@ import govoImage from "../assets/govo nobg.webp";
 export const projects = [
   {
     id: 1,
-    title: "AI Recipe Generator",
+    title: "ChefMate",
     description:
       "A full-stack web application built on the MERN stack. Users upload photos of ingredients, which the app automatically detects, updates the lists, filters by dietary preferences, and outputs AI-structured recipes.",
     longDescription:
@@ -21,7 +21,7 @@ export const projects = [
     ],
     challenges:
       "Optimized LLM prompt chaining and JSON structured outputs to guarantee 100% valid schema generation without hallucinations.",
-    demoUrl: "https://ai-recipe-generator-eta.vercel.app/",
+    demoUrl: "https://ai-recipe-generator-g7vy.vercel.app/",
     githubUrl: "https://github.com/nithintechie123/ai-recipe-generator",
   },
   {
