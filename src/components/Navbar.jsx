@@ -90,7 +90,7 @@ const Navbar = ({ onOpenCommandPalette }) => {
         >
           <span className="relative z-10 flex items-center gap-1.5">
             <span className="text-glow text-foreground group-hover:text-primary transition-colors">
-              Nithin
+              CodeWithNithin
             </span>
             <span className="text-primary font-bold">.dev</span>
           </span>
