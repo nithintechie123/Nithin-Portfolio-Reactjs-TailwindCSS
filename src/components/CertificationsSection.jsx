@@ -11,6 +11,7 @@ const certifications = [
       "Foundational cloud credential covering AWS core infrastructure, cloud security, IAM, compute, storage, and billing concepts.",
     skills: ["AWS Cloud", "Cloud Security", "IAM", "Core Services"],
     icon: Cloud,
+    link: "https://drive.google.com/file/d/1YcZ4S91AyWKveP7-PUR8qL1Sv2P8HWO4/view?usp=drive_link",
   },
   {
     id: 2,
@@ -21,6 +22,7 @@ const certifications = [
       "Industry program covering real-world software engineering collaboration, SDLC workflows, code reviews, and team delivery practices.",
     skills: ["SDLC", "Team Workflows", "Git Collaboration", "Agile"],
     icon: Users,
+    link: "https://drive.google.com/file/d/1eZvRsoxebIOVWTRzKu67lo8fT4VKsqHb/view?usp=drive_link",
   },
   {
     id: 3,
@@ -86,7 +88,6 @@ const CertificationsSection = () => {
                     {cert.description}
                   </p>
                 </div>
-
                 <div className="pt-4 border-t border-border/50">
                   <div className="flex flex-wrap gap-1.5 mb-4">
                     {cert.skills.map((s) => (
