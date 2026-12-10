@@ -57,22 +57,22 @@ const FadeInSection = ({ children, delay = 0 }) => {
 const educationData = [
   {
     id: 1,
-    role: "Master of Computer Applications",
-    institution: "Jawaharlal Nehru Technological University (JNTU), Hyderabad",
-    duration: "2025 - Present",
+    role: "Master of Computer Applications (MCA)",
+    institution: "Jawaharlal Nehru Technological University (JNTUH)",
+    duration: "2025 - 2027",
     description:
-      "Focusing on core Computer Science subjects including Data Structures, Algorithms, Database Management Systems, and Software Engineering. Actively participating in coding contests and tech workshops.",
-    tags: ["DSA", "DBMS", "Software Engineering"],
+      "Pursuing MCA with an SGPA of 9.1, focusing on Data Structures, Algorithms, Database Management Systems, OOPS, and SDLC. Secured State 27th rank in the TG-ICET-2025 Entrance Test.",
+    tags: ["SGPA: 9.1", "TG-ICET Rank #27", "DSA & DBMS"],
     icon: GraduationCap,
   },
   {
     id: 2,
-    role: "Bachelor of Computer Science",
+    role: "Bachelor of Science (MSCS)",
     institution: "Dr B R Ambedkar Open University",
     duration: "2021 - 2024",
     description:
-      "Focusing on core Computer Science subjects including Data Structures, Algorithms, Database Management Systems, and Software Engineering. Actively participating in coding contests and tech workshops.",
-    tags: ["CS Fundamentals", "Algorithms", "Programming"],
+      "Completed Bachelor of Science in Mathematics, Statistics, and Computer Science (MSCS) with a CGPA of 7.95, building strong analytical and programming fundamentals.",
+    tags: ["CGPA: 7.95", "MSCS", "CS Fundamentals"],
     icon: BookOpen,
   },
 ];
@@ -80,28 +80,28 @@ const educationData = [
 const experienceData = [
   {
     id: 1,
-    role: "Java Full Stack Intern",
-    institution: "Infosys Springboard",
-    duration: "June 2026 - August 2026",
+    role: "Java Full Stack Developer Intern",
+    institution: "Infosys Springboard Virtual Internship 7.0",
+    duration: "June 2026 - September 2026",
     description: (
       <>
-        Completed an <strong>Infosys Springboard internship</strong>, developing <strong>ShopStack, a multi-vendor e-commerce marketplace</strong> using React.js, Node.js, Express.js, MySQL, JWT authentication, and Razorpay, with role-based dashboards, secure checkout, inventory management, order fulfillment, returns, and analytics.
+        Developed a centralized Admin Dashboard using <strong>Spring Boot, React.js, and Spring Security</strong> with RBAC for 100+ products and 20+ vendor accounts. Integrated <strong>Razorpay</strong> with cryptographic signature verification (99.8% reliability) and engineered a Warehouse Management module reducing turnaround time by 35%.
       </>
     ),
-    tags: ["React.js", "Node.js", "MySQL", "Razorpay"],
+    tags: ["Spring Boot", "React.js", "PostgreSQL", "Spring Security", "JWT", "Razorpay"],
     icon: Briefcase,
   },
   {
     id: 2,
     role: "Web Development Intern",
-    institution: "Cyber Solutions & Information Board",
-    duration: "March 2026 - April 2026",
+    institution: "Cyber Solutions and Information Board",
+    duration: "Mar 2026 - Apr 2026",
     description: (
       <>
-        Completed a CSIB internship where I developed a <strong>service-based booking platform using HTML, CSS, PHP, and MySQL</strong>, featuring worker booking management, job status tracking, earnings/history dashboards, and category-based service browsing.
+        Implemented a responsive service booking platform using <strong>PHP, MySQL, and JavaScript</strong> with dual role-based dashboards supporting 50+ daily requests for 30+ customers and 20+ service workers across 6+ normalized MySQL tables.
       </>
     ),
-    tags: ["HTML/CSS", "PHP", "MySQL"],
+    tags: ["PHP", "HTML/CSS", "MySQL", "JavaScript", "JWT"],
     icon: Code2,
   },
 ];
@@ -117,7 +117,7 @@ const TimelineTrack = ({ data }) => {
 
       {data.map((item, index) => {
         const Icon = item.icon;
-        const isCurrent = item.duration.toLowerCase().includes("present");
+        const isCurrent = item.duration.toLowerCase().includes("present") || item.duration.includes("2027");
 
         return (
           <FadeInSection key={item.id} delay={index * 100}>

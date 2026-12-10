@@ -22,22 +22,21 @@ const AboutSection = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          {/* Primary Story Bento Tile */}
           <div className="lg:col-span-7 bento-card p-6 sm:p-8 text-left flex flex-col justify-between gap-6 relative overflow-hidden">
             <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
             <div className="space-y-4 relative z-10">
               <h3 className="text-xl sm:text-2xl font-bold text-foreground">
-                Passionate Web Developer &amp; Tech Creator
+                Aspiring Full-Stack Developer &amp; Tech Enthusiast
               </h3>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                With hands-on practice, I specialize in creating responsive, accessible, and performant web applications using modern technologies.
+                I'm Nithin Kumar, an MCA student at JNTU Hyderabad passionate about building practical and user-friendly web applications.
               </p>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">I work with React, JavaScript, Node.js, Express.js, and SQL, with hands-on experience developing full-stack projects, REST APIs, and AI-powered applications.</p>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                I am an aspiring technology professional who focuses on understanding concepts deeply before applying them in real-world scenarios. Instead of rushing into tools, I prioritize learning fundamentals, exploring how systems work, and gradually building confidence through practice — aiming to grow into a well-rounded developer by continuously learning and improving my technical and analytical skills.
+                I enjoy solving real-world problems, learning new technologies, and writing clean, maintainable code.
               </p>
             </div>
-
-            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border/60 relative z-10">
+            <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-border/60 relative z-10">
               <a href="#contact" className="cosmic-button text-xs inline-flex items-center gap-1.5">
                 Get in Touch
               </a>

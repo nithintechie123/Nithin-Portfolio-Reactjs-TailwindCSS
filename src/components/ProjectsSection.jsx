@@ -8,16 +8,16 @@ export const projects = [
     id: 1,
     title: "ChefMate",
     description:
-      "A full-stack web application built on the MERN stack. Users upload photos of ingredients, which the app automatically detects, updates the lists, filters by dietary preferences, and outputs AI-structured recipes.",
+      "A full-stack AI recipe web app that turns food photos and ingredient lists into step-by-step recipes, complete with dietary filters, serving scaling, and a built-in kitchen timer.",
     longDescription:
-      "Powered by Groq SDK and high-performance LLMs, this application turns photos or fridge ingredient lists into delicious step-by-step recipes, calculated nutritional estimates, and custom cook times.",
+      "Built with React.js, Node.js, Express.js, MongoDB (Mongoose), Multer, Axios, and the Groq AI SDK, ChefMate detects ingredients from uploaded or pasted food photos and generates structured recipes with nutrition details.",
     image: "/projects/Ai-Recipe-Thumbnail.png",
-    tags: ["React", "Node.js", "MongoDB", "Groq SDK"],
+    tags: ["React", "Node.js", "MongoDB", "Groq SDK", "Multer"],
     features: [
-      "AI Ingredient Recognition via Groq SDK & LLMs",
-      "Dietary Restriction & Allergen Filters (Vegan, Keto, GF)",
-      "Saved Recipe Bookmarks with MongoDB storage",
-      "Interactive Step-by-Step Cooking Timers",
+      "Groq AI Vision & Text Models for Ingredient Detection",
+      "Photo Upload/Paste, Dietary Filters & Serving Scaling",
+      "RESTful APIs with Multer & MongoDB (Mongoose)",
+      "Interactive Step Checklists & Built-In Kitchen Timer",
     ],
     challenges:
       "Optimized LLM prompt chaining and JSON structured outputs to guarantee 100% valid schema generation without hallucinations.",

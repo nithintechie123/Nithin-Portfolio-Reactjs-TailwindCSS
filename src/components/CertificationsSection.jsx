@@ -1,39 +1,36 @@
 import React from "react";
-import { Award, ExternalLink, CheckCircle2, ShieldCheck, FileCheck } from "lucide-react";
+import { Award, ExternalLink, CheckCircle2, Cloud, Trophy, Users } from "lucide-react";
 
 const certifications = [
   {
     id: 1,
-    title: "Full Stack Web Development",
-    issuer: "Infosys Springboard",
-    date: "2026",
+    title: "AWS Certified Cloud Practitioner",
+    issuer: "Amazon Web Services (AWS)",
+    date: "Certified",
     description:
-      "Comprehensive training covering Full Stack Development, React.js, Node.js, Express.js, MySQL, REST APIs, and modern web application architecture.",
-    skills: ["React.js", "Node.js", "Express.js", "MySQL", "REST APIs", "JWT"],
-    icon: ShieldCheck,
-    link: "https://infyspringboard.onwingspan.com/",
+      "Foundational cloud credential covering AWS core infrastructure, cloud security, IAM, compute, storage, and billing concepts.",
+    skills: ["AWS Cloud", "Cloud Security", "IAM", "Core Services"],
+    icon: Cloud,
   },
   {
     id: 2,
-    title: "Full Stack Web Development",
-    issuer: "Cyber Solutions & Information Board (CSIB)",
-    date: "2026",
+    title: "How Software Teams Actually Work",
+    issuer: "Frontlines Edutech (FLM)",
+    date: "May 2026",
     description:
-      "Hands-on internship credential in relational database design, backend services, user authentication, and responsive interfaces.",
-    skills: ["PHP", "MySQL", "JavaScript", "HTML/CSS", "Backend Integration"],
-    icon: Award,
-    link: "#timeline",
+      "Industry program covering real-world software engineering collaboration, SDLC workflows, code reviews, and team delivery practices.",
+    skills: ["SDLC", "Team Workflows", "Git Collaboration", "Agile"],
+    icon: Users,
   },
   {
     id: 3,
-    title: "Master of Computer Applications (MCA)",
-    issuer: "Jawaharlal Nehru Technological University (JNTU), Hyderabad",
-    date: "2025 - Present",
+    title: "State 27th Rank — TG-ICET 2025",
+    issuer: "TG-ICET-2025 Entrance Test",
+    date: "Achievement • 2025",
     description:
-      "Advanced coursework in Advanced Data Structures, Algorithms, Distributed Database Systems, and Object-Oriented Software Engineering.",
-    skills: ["Algorithms", "DBMS", "Software Engineering", "OOPs"],
-    icon: FileCheck,
-    link: "#timeline",
+      "Secured State 27th rank across Telangana in the TG-ICET-2025 state entrance examination for Master of Computer Applications (MCA).",
+    skills: ["State Rank #27", "TG-ICET 2025", "MCA Admission"],
+    icon: Trophy,
   },
 ];
 
@@ -102,7 +99,7 @@ const CertificationsSection = () => {
                     ))}
                   </div>
 
-                  {cert.link && (
+                  {cert.link ? (
                     <a
                       href={cert.link}
                       target={cert.link.startsWith("http") ? "_blank" : "_self"}
@@ -113,6 +110,10 @@ const CertificationsSection = () => {
                       View Verification
                       <ExternalLink size={12} />
                     </a>
+                  ) : (
+                    <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 inline-flex items-center gap-1.5">
+                      <CheckCircle2 size={13} /> Verified Credential
+                    </span>
                   )}
                 </div>
               </div>

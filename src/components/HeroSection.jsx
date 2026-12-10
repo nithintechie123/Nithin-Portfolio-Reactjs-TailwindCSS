@@ -3,9 +3,9 @@ import { ArrowDown, ArrowUpRight, FileText, Command, Zap, MapPin, Github, Linked
 
 const roles = [
   "Full Stack Web Developer",
-  "React.js & Node.js Developer",
-  "Scalable Web & RESTful APIs",
-  "MCA Graduate & System Architect",
+  "Working with React, Node.js & MySQL",
+  "Building Clean UIs & REST APIs",
+  "MCA Student at JNTU Hyderabad",
 ];
 
 const HeroSection = ({ onOpenCommandPalette }) => {
@@ -190,8 +190,8 @@ const HeroSection = ({ onOpenCommandPalette }) => {
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
                     </span>
-                    <span className="uppercase tracking-wider">
-                      Full Stack Developer • Available for Roles
+                    <span className="tracking-wide">
+                      Open to Full Stack Roles
                     </span>
                   </div>
 
@@ -208,35 +208,31 @@ const HeroSection = ({ onOpenCommandPalette }) => {
 
                 {/* Main Headline */}
                 <h1 className="text-3xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight leading-[1.08] text-foreground">
-                  <span className="opacity-0 animate-fade-in block sm:inline">Engineering </span>
+                  <span className="opacity-0 animate-fade-in block sm:inline">Building </span>
                   <span className="text-primary opacity-0 animate-fade-in-delay-1 block sm:inline">
-                    Full Stack
+                    Modern
                   </span>
                   <span className="text-gradient opacity-0 animate-fade-in-delay-2 block">
-                    Applications.
+                    Web Apps.
                   </span>
                 </h1>
 
-                {/* Dynamic Terminal Typer */}
-                <div className="p-3 sm:p-3.5 rounded-2xl bg-secondary/50 border border-border/80 max-w-xl font-mono text-xs sm:text-sm flex items-center gap-2">
-                  <span className="text-primary font-bold">&gt;</span>
-                  <span className="text-muted-foreground text-[10px] sm:text-xs uppercase font-semibold tracking-wider shrink-0">
-                    STATUS:
-                  </span>
+                {/* Subtle Rotating Role Line */}
+                <p className="text-sm sm:text-base font-medium text-foreground/85 flex items-center gap-2.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
                   <span
-                    className={`transition-all duration-300 truncate ${
+                    className={`transition-all duration-300 ${
                       fadeState
-                        ? "opacity-100 translate-y-0 text-foreground font-semibold"
-                        : "opacity-0 -translate-y-1 text-primary"
+                        ? "opacity-100 translate-y-0"
+                        : "opacity-0 -translate-y-1"
                     }`}
                   >
                     {roles[currentRoleIndex]}
                   </span>
-                  <span className="animate-pulse text-primary font-bold shrink-0">_</span>
-                </div>
+                </p>
 
                 <p className="text-sm sm:text-base text-muted-foreground max-w-2xl opacity-0 animate-fade-in-delay-3 leading-relaxed">
-                  Hi, I'm <strong className="text-foreground">Nithin Gorintala</strong> — an MCA graduate and Full Stack Developer. I build modern web apps, responsive React interfaces, and robust RESTful backends using <strong className="text-foreground">React.js</strong>, <strong className="text-foreground">Node.js</strong>, <strong className="text-foreground">Express.js</strong>, and <strong className="text-foreground">MySQL</strong>.
+                  Hi, I'm <strong className="text-foreground">Nithin Kumar Gorintala</strong>, an MCA student at JNTUH and Full Stack Developer. I build scalable web apps with JWT authentication, RESTful APIs, RBAC, and clean UIs using <strong className="text-foreground">React.js</strong>, <strong className="text-foreground">Node.js</strong>, <strong className="text-foreground">Express.js</strong>, and <strong className="text-foreground">MySQL</strong>.
                 </p>
               </div>
 
@@ -293,7 +289,7 @@ const HeroSection = ({ onOpenCommandPalette }) => {
               <div className="flex items-center justify-between gap-2 pt-3 border-t border-border/60 text-left">
                 <div className="flex items-center gap-2 text-xs text-muted-foreground min-w-0">
                   <MapPin size={14} className="text-primary shrink-0" />
-                  <span className="truncate font-medium">Hyderabad, India</span>
+                  <span className="truncate font-medium">Hyderabad, Telangana</span>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <a
@@ -326,7 +322,7 @@ const HeroSection = ({ onOpenCommandPalette }) => {
                 Education
               </div>
               <div className="text-xl sm:text-2xl font-bold font-mono text-primary">MCA</div>
-              <div className="text-xs text-muted-foreground mt-0.5">JNTU Hyderabad • 2025–Present</div>
+              <div className="text-xs text-muted-foreground mt-0.5">JNTUH • 2025–2027 (SGPA 9.1)</div>
             </div>
 
             <div className="bento-card p-4 sm:p-5 text-left">

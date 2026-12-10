@@ -247,6 +247,15 @@ const ContactSection = () => {
                 >
                   <Instagram size={18} />
                 </a>
+                <a
+                  href="https://www.instagram.com/nithin______8790?igsh=MWIwYnF6ZnlreXZ6bQ=="
+                  target="_blank"
+                  rel="noreferrer"
+                  className="p-2.5 rounded-xl bg-secondary/60 hover:bg-primary/15 border border-border hover:border-primary/40 text-foreground/80 hover:text-primary transition-all"
+                  aria-label="Instagram Profile"
+                >
+
+                </a>
               </div>
             </div>
           </div>
